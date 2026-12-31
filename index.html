@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#14174a">
+  <title>วิ่งให้ไกล ไปให้เร็ว | หลังจอ COMSCI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+Thai+Looped:wght@300;400;500;600;700&family=Kode+Mono:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/pathfinding.js" defer></script>
+  <script src="js/game.js" defer></script>
+</head>
+<body>
+  <a class="corner-brand" href="index.html" aria-label="LhangJor">
+    <span class="corner-brand__logo" aria-hidden="true">
+      <img src="images/icon.svg" alt="LhangJor" width="18" height="18">
+    </span>
+    <span class="corner-brand__name">LhangJor</span>
+  </a>
+
+  <main class="page">
+    <section class="intro">
+      <h1 class="page-title">วิ่งให้ไกล ไปให้เร็ว</h1>
+      <p class="page-lead">พาหุ่นยนต์ไปถึงทางออกด้วยจำนวนก้าวน้อยที่สุด</p>
+    </section>
+
+    <div class="game-layout">
+      <section class="panel game-panel" aria-labelledby="map-title">
+        <div class="panel-head">
+          <h2 id="map-title">Map</h2>
+          <button class="button small" id="restart" type="button">↻ Restart</button>
+        </div>
+        <div class="game-body">
+          <div class="map" id="map" role="img" aria-label="แผนที่ห้องทดลอง"></div>
+          <div class="legend" aria-label="สัญลักษณ์บนแผนที่">
+            <span><i class="mini robot"></i> หุ่นยนต์</span>
+            <span><i class="mini start"><i class="map-icon icon-start"></i></i> จุดเริ่มต้น</span>
+            <span><i class="mini exit"><i class="map-icon icon-exit"></i></i> ทางออก</span>
+            <span><i class="mini wall"></i> กำแพง</span>
+          </div>
+          <div class="map-rules">
+            <div><i class="mini key pair-1"><i class="map-icon icon-key"></i></i><i class="mini door pair-1"><i class="map-icon icon-door"></i></i><i class="mini key pair-2"><i class="map-icon icon-key"></i></i><i class="mini door pair-2"><i class="map-icon icon-door"></i></i><span>กุญแจเปิดประตูสีเดียวกัน</span></div>
+            <div><i class="mini portal portal-1"><i class="map-icon icon-portal"></i></i><i class="mini portal portal-2"><i class="map-icon icon-portal"></i></i><i class="mini portal portal-3"><i class="map-icon icon-portal"></i></i><span>วาร์ปไปยัง Portal สีเดียวกัน</span></div>
+            <div><i class="mini boost boost-r"><i class="map-icon icon-boost"></i></i><span>หุ่นยนต์จะเดินไปตามทิศทางของลูกศร 1 ช่องฟรี</span></div>
+          </div>
+        </div>
+      </section>
+
+      <aside class="side-stack">
+        <section class="panel controls" aria-label="ควบคุมหุ่นยนต์">
+          <div class="stats">
+            <div>
+              <span>STEPS</span>
+              <strong id="steps">0</strong>
+            </div>
+            <div>
+              <span>KEYS</span>
+              <strong class="key-status key-inventory" id="key-status">
+                <span class="key-chip pair-1" role="img" aria-label="กุญแจสีทอง ยังไม่ได้เก็บ"><i class="map-icon icon-key"></i></span>
+                <span class="key-chip pair-2" role="img" aria-label="กุญแจสีฟ้า ยังไม่ได้เก็บ"><i class="map-icon icon-key"></i></span>
+              </strong>
+            </div>
+          </div>
+          <p class="game-feedback" id="game-feedback" role="status"></p>
+          <p class="keyboard-hint">Arrow keys / WASD</p>
+          <div class="dpad" aria-label="ควบคุมทิศทาง">
+            <button type="button" data-dir="U" aria-label="ขึ้น">↑</button>
+            <button type="button" data-dir="L" aria-label="ซ้าย">←</button>
+            <button type="button" data-dir="D" aria-label="ลง">↓</button>
+            <button type="button" data-dir="R" aria-label="ขวา">→</button>
+          </div>
+          <div class="log-header"><h3>Movement Log</h3></div>
+          <div class="movement-log" id="movement-log" tabindex="0" aria-label="บันทึกการเดิน">—</div>
+        </section>
+
+        <section class="panel result" id="result" hidden aria-labelledby="result-title">
+          <div class="aside-title"><h2 id="result-title" tabindex="-1">ภารกิจสำเร็จ</h2></div>
+          <label for="answer-code">MISSION CODE</label>
+          <input id="answer-code" readonly aria-label="รหัสภารกิจ">
+          <div class="result-actions">
+            <button class="button primary" id="copy-code" type="button">Copy Code</button>
+            <button class="button" id="try-again" type="button">Try Again</button>
+          </div>
+          <p id="copy-status" role="status"></p>
+          <p>ส่งรหัสและวิธีคิดในแบบฟอร์มรับสมัคร</p>
+        </section>
+      </aside>
+    </div>
+  </main>
+</body>
+</html>
